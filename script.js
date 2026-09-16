@@ -78,7 +78,7 @@ function loadData() {
         <div class="task-item">
             <div class="task-item-content">
                 <label class="custom-checkbox">
-                    <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed" ${rem.completed ? 'checked' : ''}>
+                    <input onclick="saveData()" type="checkbox" class="task-item-completed" ${rem.completed ? 'checked' : ''}>
                     <span class="checkmark"></span>
                 </label>
                 <textarea oninput="saveData()" class="task-input" rows="1">${rem.text}</textarea>
@@ -101,7 +101,7 @@ function loadData() {
         <div class="task-item">
             <div class="task-item-content">
                 <label class="custom-checkbox">
-                    <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed" ${pri.completed ? 'checked' : ''}>
+                    <input onclick="saveData()" type="checkbox" class="task-item-completed" ${pri.completed ? 'checked' : ''}>
                     <span class="checkmark"></span>
                 </label>
                 <textarea oninput="saveData()" class="task-input" rows="1">${pri.text}</textarea>
@@ -125,7 +125,7 @@ function loadData() {
             <div class="task-item">
                 <div class="task-item-content">
                     <label class="custom-checkbox">
-                        <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed" ${task.completed ? 'checked' : ''}>
+                        <input onclick="saveData()" type="checkbox" class="task-item-completed" ${task.completed ? 'checked' : ''}>
                         <span class="checkmark"></span>
                     </label>
                     <textarea oninput="saveData()" class="task-input" rows="1">${task.text}</textarea>
@@ -176,7 +176,7 @@ function addCategory(event) {
             <div class="task-item">
                 <div class="task-item-content">
                     <label class="custom-checkbox">
-                        <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed">
+                        <input onclick="saveData()" type="checkbox" class="task-item-completed">
                         <span class="checkmark"></span>
                     </label>
                     <textarea oninput="saveData()" class="task-input" rows="1"></textarea>
@@ -194,7 +194,7 @@ function addCategory(event) {
     </div>
     `;
     addCategoryButton.insertAdjacentHTML('beforebegin', newCategory);
-    saveData(); // Save the new setup immediately
+    saveData(); 
 }
 
 function deleteCategory(event) {
@@ -212,7 +212,7 @@ function addTask(event) {
     `<div class="task-item">
         <div class="task-item-content">
             <label class="custom-checkbox">
-                <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed">
+                <input onclick="saveData()" type="checkbox" class="task-item-completed">
                 <span class="checkmark"></span>
             </label>
             <textarea oninput="saveData()" class="task-input" rows="1"></textarea>
@@ -232,7 +232,7 @@ function deleteTaskItem(event) {
     if (deleteTaskButton) {
         const taskItemToDelete = deleteTaskButton.closest('.task-item');
         taskItemToDelete.remove();   
-        saveData(); // Save after deletion
+        saveData(); 
     }
 }
 
@@ -243,7 +243,7 @@ function setPriority(event) {
     if (priorityButton && prioritiesContainer.children.length < 3) {
         const taskItem = priorityButton.closest('.task-item');
         prioritiesContainer.appendChild(taskItem);
-        saveData(); // Save after moving to priorities
+        saveData();
     }
     else {
         alert("You can only have a maximum of 3 priority tasks.");
@@ -257,19 +257,14 @@ function addReminder(event) {
     `<div class="task-item">
         <div class="task-item-content">
             <label class="custom-checkbox">
-                <input onclick="markFinished(event); saveData()" type="checkbox" class="task-item-completed">
+                <input onclick="saveData()" type="checkbox" class="task-item-completed">
                 <span class="checkmark"></span>
             </label>
             <textarea oninput="saveData()" class="task-input" rows="1"></textarea>
-        </div>
-        <div class="task-item-metadata">
-            <input onchange="sortTaskOnDateChange(event); saveData()" type="date" class="task-date">
-            <input onclick="setPriority(event); saveData()" type="button" class="priority-button" value="🔥">
             <input onclick="deleteTaskItem(event); saveData()" type="button" class="delete-task-button" value="✖️">
         </div>
     </div>`;
 
     addReminderButton.insertAdjacentHTML('beforebegin', newReminderItem);
-    
     saveData();
 }
